@@ -15,6 +15,8 @@ interface PackageConfig {
   nameKey: TranslationKey;
   priceKey: TranslationKey;
   isBestSeller?: boolean;
+  badgeKey?: TranslationKey;
+  badgeClass?: string;
   taglineKey: TranslationKey;
   descriptionKey: TranslationKey;
   buttonTextKey: TranslationKey;
@@ -42,12 +44,14 @@ function makeGroups(id: string, counts: number[]): FeatureGroup[] {
 
 const packageConfigs: PackageConfig[] = [
   {
-    id: "spark",
-    nameKey: "pkg.spark.name",
-    priceKey: "pkg.spark.price",
-    taglineKey: "pkg.spark.tagline",
-    descriptionKey: "pkg.spark.description",
-    buttonTextKey: "pkg.spark.btn",
+    id: "spark-lite",
+    nameKey: "pkg.spark-lite.name",
+    priceKey: "pkg.spark-lite.price",
+    badgeKey: "pricing.card.mostAffordable",
+    badgeClass: "bg-glass-10 border border-border text-text-secondary",
+    taglineKey: "pkg.spark-lite.tagline",
+    descriptionKey: "pkg.spark-lite.description",
+    buttonTextKey: "pkg.spark-lite.btn",
     cardClasses: "border-border/60 bg-surface/95 shadow-sm hover:border-border focus-visible:ring-slate-300",
     shadowClass: "shadow-lg shadow-black/50",
     ringClass: "ring-slate-400/50",
@@ -55,6 +59,27 @@ const packageConfigs: PackageConfig[] = [
     iconClass: "text-text-muted",
     buttonClass: "bg-transparent border-border text-text-secondary hover:border-border hover:bg-glass-5",
     accentText: "text-text-secondary",
+    featureGroups: makeGroups("spark-lite", [7, 4]),
+    revisionKey: "pkg.spark-lite.rev",
+    deliveryKey: "pkg.spark-lite.del",
+    whatsappKey: "pkg.spark-lite.wa",
+  },
+  {
+    id: "spark",
+    nameKey: "pkg.spark.name",
+    priceKey: "pkg.spark.price",
+    badgeKey: "pricing.card.proDomain",
+    badgeClass: "bg-primary/15 border border-primary/30 text-primary",
+    taglineKey: "pkg.spark.tagline",
+    descriptionKey: "pkg.spark.description",
+    buttonTextKey: "pkg.spark.btn",
+    cardClasses: "border-primary/40 bg-surface shadow-md hover:border-primary/70 focus-visible:ring-primary/40",
+    shadowClass: "shadow-lg shadow-primary/10",
+    ringClass: "ring-primary/40",
+    iconWrapperClass: "bg-primary/10 border-primary/20",
+    iconClass: "text-primary",
+    buttonClass: "bg-primary/10 border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground hover:border-primary",
+    accentText: "text-primary",
     featureGroups: makeGroups("spark", [6, 3]),
     revisionKey: "pkg.spark.rev",
     deliveryKey: "pkg.spark.del",

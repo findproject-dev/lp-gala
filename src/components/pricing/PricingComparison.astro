@@ -10,6 +10,7 @@ interface Props {
 const { lang = "id" } = Astro.props;
 
 const plans = [
+  { id: 'spark-lite', name: 'Spark Lite', highlight: false },
   { id: 'spark', name: 'Spark', highlight: false },
   { id: 'starter', name: 'Starter', highlight: true },
   { id: 'growth', name: 'Growth', highlight: false },
@@ -24,6 +25,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.price',
     values: {
+      'spark-lite': 'pkg.spark-lite.price',
       spark: 'pkg.spark.price',
       starter: 'pkg.starter.price',
       growth: 'pkg.growth.price',
@@ -35,6 +37,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.suitable',
     values: {
+      'spark-lite': 'pricing.comp.suitable.spark-lite',
       spark: 'pricing.comp.suitable.spark',
       starter: 'pricing.comp.suitable.starter',
       growth: 'pricing.comp.suitable.growth',
@@ -46,6 +49,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.pages',
     values: {
+      'spark-lite': 'pricing.comp.pages.spark-lite',
       spark: 'pricing.comp.pages.spark',
       starter: 'pricing.comp.pages.starter',
       growth: 'pricing.comp.pages.growth',
@@ -57,6 +61,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.sections',
     values: {
+      'spark-lite': 'pricing.comp.sections.spark-lite',
       spark: 'pricing.comp.sections.spark',
       starter: 'pricing.comp.sections.starter',
       growth: '-',
@@ -68,6 +73,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.design',
     values: {
+      'spark-lite': 'pricing.comp.design.spark-lite',
       spark: 'pricing.comp.design.spark',
       starter: 'pricing.comp.design.starter',
       growth: 'pricing.comp.design.growth',
@@ -79,6 +85,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.features',
     values: {
+      'spark-lite': 'pricing.comp.features.spark-lite',
       spark: 'pricing.comp.features.spark',
       starter: 'pricing.comp.features.starter',
       growth: 'pricing.comp.features.growth',
@@ -90,6 +97,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.seo',
     values: {
+      'spark-lite': 'pricing.comp.seo.basic',
       spark: 'pricing.comp.seo.basic',
       starter: 'pricing.comp.seo.basic',
       growth: 'pricing.comp.seo.basic',
@@ -101,6 +109,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.revision',
     values: {
+      'spark-lite': 'pkg.spark-lite.rev',
       spark: 'pkg.spark.rev',
       starter: 'pkg.starter.rev',
       growth: 'pkg.growth.rev',
@@ -112,6 +121,7 @@ const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, Translati
   {
     rowKey: 'pricing.comp.row.delivery',
     values: {
+      'spark-lite': 'pkg.spark-lite.del',
       spark: 'pkg.spark.del',
       starter: 'pkg.starter.del',
       growth: 'pkg.growth.del',

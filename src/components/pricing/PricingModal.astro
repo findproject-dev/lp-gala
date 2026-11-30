@@ -1,6 +1,6 @@
 ---
 // src/components/pricing/PricingModal.astro
-import { Zap, Rocket, TrendingUp, ShoppingCart, Building2, Briefcase, Paintbrush, Sparkles, Layers, Wrench, Check, Clock, RefreshCcw, X } from 'lucide-astro';
+import { Zap, Globe, Rocket, TrendingUp, ShoppingCart, Building2, Briefcase, Paintbrush, Sparkles, Layers, Wrench, Check, Clock, RefreshCcw, X } from 'lucide-astro';
 import { t, type Locale, type TranslationKey } from '../../i18n';
 import type { FeatureGroup } from './PricingCard.astro';
 
@@ -9,6 +9,8 @@ export interface Props {
   id: string;
   nameKey: TranslationKey;
   isBestSeller?: boolean;
+  badgeKey?: TranslationKey;
+  badgeClass?: string;
   priceKey: TranslationKey;
   taglineKey?: TranslationKey;
   descriptionKey: TranslationKey;
@@ -32,6 +34,8 @@ const {
   id, 
   nameKey, 
   isBestSeller = false,
+  badgeKey,
+  badgeClass = "bg-glass-10 border border-border text-text-secondary",
   priceKey, 
   taglineKey,
   descriptionKey,
@@ -49,6 +53,7 @@ const {
 } = Astro.props;
 
 const icons = {
+  "spark-lite": Globe,
   spark: Zap,
   starter: Rocket,
   growth: TrendingUp,
@@ -82,11 +87,16 @@ const Icon = icons[id as keyof typeof icons] || Zap;
           <Icon class={`w-6 h-6 sm:w-7 sm:h-7 ${iconClass}`} aria-hidden="true" />
         </div>
         <div>
-          <div class="flex items-center gap-3">
+          <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <h3 class={`text-xl sm:text-2xl font-bold ${nameClass}`} data-i18n={nameKey}>{t(lang, nameKey)}</h3>
             {isBestSeller && (
               <span class="rounded-full bg-primary/20 px-2.5 py-1 text-[10px] sm:text-xs font-bold text-accent uppercase tracking-wide" data-i18n="pricing.card.bestSeller">
                 {t(lang, "pricing.card.bestSeller")}
+              </span>
+            )}
+            {badgeKey && (
+              <span class={`inline-flex items-center rounded-full px-2.5 py-1 text-[10px] sm:text-xs font-bold tracking-wide ${badgeClass}`} data-i18n={badgeKey}>
+                {t(lang, badgeKey)}
               </span>
             )}
           </div>
