@@ -70,7 +70,7 @@ const icons = {
 const Icon = icons[id as keyof typeof icons] || Zap;
 ---
 
-<dialog id={`modal-${id}`} class="pricing-modal group fixed inset-0 z-50 bg-transparent m-0 h-[100dvh] max-h-[100dvh] w-screen max-w-[100vw] items-center justify-center p-4 sm:p-6 backdrop:bg-black/40 backdrop:backdrop-blur-sm hidden open:flex">
+<dialog id={`modal-${id}`} data-lenis-prevent class="pricing-modal group fixed inset-0 z-50 bg-transparent m-0 h-[100dvh] max-h-[100dvh] w-screen max-w-[100vw] items-center justify-center p-4 sm:p-6 backdrop:bg-black/40 backdrop:backdrop-blur-sm hidden open:flex">
   
   <div class="modal-content relative flex w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] bg-surface shadow-2xl transition-all max-h-[90dvh]">
     
@@ -80,7 +80,7 @@ const Icon = icons[id as keyof typeof icons] || Zap;
       <span class="sr-only" data-i18n="pricing.modal.closeAria">{t(lang, "pricing.modal.closeAria")}</span>
     </button>
 
-    <div class="flex-grow overflow-y-auto px-5 py-6 sm:px-8 sm:py-6 no-scrollbar">
+    <div data-lenis-prevent class="flex-grow min-h-0 overflow-y-auto px-5 py-6 sm:px-8 sm:py-6 modal-scrollbar">
       {/* Header */}
       <div class="flex items-start gap-4 sm:gap-5">
         <div class={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex-shrink-0 flex items-center justify-center border ${iconWrapperClass}`}>
@@ -148,7 +148,7 @@ const Icon = icons[id as keyof typeof icons] || Zap;
     </div>
 
     {/* Sticky Footer CTA */}
-    <div class="border-t border-glass-10 bg-surface/90 p-5 sm:px-8 backdrop-blur-md">
+    <div class="shrink-0 border-t border-glass-10 bg-surface/90 p-5 sm:px-8 backdrop-blur-md">
       <a 
         href={`https://wa.me/6281919564548?text=${encodeURIComponent(t(lang, whatsappKey))}`}
         data-i18n-wa={whatsappKey}
@@ -165,12 +165,22 @@ const Icon = icons[id as keyof typeof icons] || Zap;
 </dialog>
 
 <style>
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  .modal-scrollbar::-webkit-scrollbar {
+    width: 6px;
   }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .modal-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .modal-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 9999px;
+  }
+  .modal-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(148, 163, 184, 0.55);
+  }
+  .modal-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
   }
 
   dialog[open] {
