@@ -124,6 +124,7 @@ const remainingFeatures = totalFeatures - displayedFeatureKeys.length;
         {taglineKey && <p class={`text-xs font-semibold mt-1 leading-snug ${accentText}`} data-i18n={taglineKey}>{t(lang, taglineKey)}</p>}
       </div>
       <div class={`text-2xl lg:text-3xl font-extrabold tracking-tight mt-2 ${priceClass}`} data-i18n={priceKey}>{t(lang, priceKey)}</div>
+      <p class="text-xs text-text-muted" data-i18n="pricing.billing.label">{t(lang, 'pricing.billing.label')}</p>
       <p class="text-sm text-text-secondary leading-relaxed min-h-[60px]" data-i18n={descriptionKey}>{t(lang, descriptionKey)}</p>
     </div>
 

@@ -1,6 +1,7 @@
 ---
 // src/components/pricing/PricingPackages.astro
 import PricingCard, { type FeatureGroup } from './PricingCard.astro';
+import { packages } from '../../data/pricing';
 import PricingModal from './PricingModal.astro';
 import { t, type Locale, type TranslationKey } from '../../i18n';
 
@@ -35,7 +36,9 @@ interface PackageConfig {
   whatsappKey: TranslationKey;
 }
 
-function makeGroups(id: string, counts: number[]): FeatureGroup[] {
+function makeGroups(id: string): FeatureGroup[] {
+  const plan = packages.find(plan => plan.id === id)!;
+  const counts = [plan.features.length, ...('deliverables' in plan ? [plan.deliverables.length] : [])];
   return counts.map((count, gIdx) => ({
     groupKey: `pkg.${id}.g${gIdx}` as TranslationKey,
     itemKeys: Array.from({ length: count }, (_, fIdx) => `pkg.${id}.g${gIdx}.f${fIdx}` as TranslationKey),
@@ -59,7 +62,7 @@ const packageConfigs: PackageConfig[] = [
     iconClass: "text-text-muted",
     buttonClass: "bg-transparent border-border text-text-secondary hover:border-border hover:bg-glass-5",
     accentText: "text-text-secondary",
-    featureGroups: makeGroups("spark-lite", [7, 4]),
+    featureGroups: makeGroups("spark-lite"),
     revisionKey: "pkg.spark-lite.rev",
     deliveryKey: "pkg.spark-lite.del",
     whatsappKey: "pkg.spark-lite.wa",
@@ -80,7 +83,7 @@ const packageConfigs: PackageConfig[] = [
     iconClass: "text-primary",
     buttonClass: "bg-primary/10 border-primary/40 text-primary hover:bg-primary hover:text-primary-foreground hover:border-primary",
     accentText: "text-primary",
-    featureGroups: makeGroups("spark", [6, 3]),
+    featureGroups: makeGroups("spark"),
     revisionKey: "pkg.spark.rev",
     deliveryKey: "pkg.spark.del",
     whatsappKey: "pkg.spark.wa",
@@ -100,7 +103,7 @@ const packageConfigs: PackageConfig[] = [
     iconClass: "text-accent dark:text-blue-400",
     buttonClass: "bg-accent border-accent text-accent-foreground hover:brightness-110 hover:border-blue-600 shadow-sm",
     accentText: "text-blue-600 dark:text-blue-400",
-    featureGroups: makeGroups("starter", [12, 3]),
+    featureGroups: makeGroups("starter"),
     revisionKey: "pkg.starter.rev",
     deliveryKey: "pkg.starter.del",
     whatsappKey: "pkg.starter.wa",
@@ -119,7 +122,7 @@ const packageConfigs: PackageConfig[] = [
     iconClass: "text-purple-500 dark:text-purple-400",
     buttonClass: "bg-transparent border-purple-200 text-purple-700 dark:border-purple-700 dark:text-purple-400 hover:border-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/30",
     accentText: "text-purple-600 dark:text-purple-400",
-    featureGroups: makeGroups("growth", [9, 3]),
+    featureGroups: makeGroups("growth"),
     revisionKey: "pkg.growth.rev",
     deliveryKey: "pkg.growth.del",
     whatsappKey: "pkg.growth.wa",
@@ -138,7 +141,7 @@ const packageConfigs: PackageConfig[] = [
     iconClass: "text-emerald-500 dark:text-emerald-400",
     buttonClass: "bg-transparent border-emerald-200 text-emerald-700 dark:border-emerald-700 dark:text-emerald-400 hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/30",
     accentText: "text-emerald-600 dark:text-emerald-400",
-    featureGroups: makeGroups("scale", [9, 3]),
+    featureGroups: makeGroups("scale"),
     revisionKey: "pkg.scale.rev",
     deliveryKey: "pkg.scale.del",
     whatsappKey: "pkg.scale.wa",
@@ -157,7 +160,7 @@ const packageConfigs: PackageConfig[] = [
     iconClass: "text-text-primary",
     buttonClass: "bg-transparent border-border text-text-primary hover:border-border hover:bg-glass-5",
     accentText: "text-text-primary",
-    featureGroups: makeGroups("enterprise", [13, 3]),
+    featureGroups: makeGroups("enterprise"),
     revisionKey: "pkg.enterprise.rev",
     deliveryKey: "pkg.enterprise.del",
     whatsappKey: "pkg.enterprise.wa",
@@ -178,112 +181,14 @@ const packageConfigs: PackageConfig[] = [
     priceClass: "text-orange-500 dark:text-orange-400",
     buttonClass: "bg-transparent border-orange-200 text-orange-700 dark:border-orange-700 dark:text-orange-400 hover:border-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/30",
     accentText: "text-orange-600 dark:text-orange-400",
-    featureGroups: makeGroups("custom", [11, 6, 3]),
+    featureGroups: makeGroups("custom"),
     revisionKey: "pkg.custom.rev",
     deliveryKey: "pkg.custom.del",
     whatsappKey: "pkg.custom.wa",
   }
 ];
 
-const redesignConfigs: PackageConfig[] = [
-  {
-    id: "minor-refresh",
-    nameKey: "pkg.minor-refresh.name",
-    priceKey: "pkg.minor-refresh.price",
-    taglineKey: "pkg.minor-refresh.tagline",
-    descriptionKey: "pkg.minor-refresh.description",
-    buttonTextKey: "pkg.minor-refresh.btn",
-    cardClasses: "border-border/60 bg-surface/95 shadow-sm hover:border-border focus-visible:ring-slate-300",
-    shadowClass: "shadow-lg shadow-black/50",
-    ringClass: "ring-slate-400/50",
-    iconWrapperClass: "bg-glass-10 border-border/50",
-    iconClass: "text-text-muted",
-    buttonClass: "bg-transparent border-border text-text-secondary hover:border-border hover:bg-glass-5",
-    accentText: "text-text-secondary",
-    featureGroups: makeGroups("minor-refresh", [5, 2]),
-    revisionKey: "pkg.minor-refresh.rev",
-    deliveryKey: "pkg.minor-refresh.del",
-    whatsappKey: "pkg.minor-refresh.wa",
-  },
-  {
-    id: "landing-refresh",
-    nameKey: "pkg.landing-refresh.name",
-    priceKey: "pkg.landing-refresh.price",
-    taglineKey: "pkg.landing-refresh.tagline",
-    descriptionKey: "pkg.landing-refresh.description",
-    buttonTextKey: "pkg.landing-refresh.btn",
-    cardClasses: "border-blue-200/60 bg-surface/95 shadow-sm hover:border-accent focus-visible:ring-accent/60",
-    shadowClass: "shadow-md",
-    ringClass: "ring-accent/50",
-    iconWrapperClass: "bg-blue-50 border-blue-100 dark:bg-blue-900/20 dark:border-blue-800/30",
-    iconClass: "text-accent dark:text-blue-400",
-    buttonClass: "bg-accent border-accent text-accent-foreground hover:brightness-110 hover:border-blue-600 shadow-sm",
-    accentText: "text-blue-600 dark:text-blue-400",
-    featureGroups: makeGroups("landing-refresh", [5, 2]),
-    revisionKey: "pkg.landing-refresh.rev",
-    deliveryKey: "pkg.landing-refresh.del",
-    whatsappKey: "pkg.landing-refresh.wa",
-  },
-  {
-    id: "visual-refresh",
-    nameKey: "pkg.visual-refresh.name",
-    priceKey: "pkg.visual-refresh.price",
-    taglineKey: "pkg.visual-refresh.tagline",
-    descriptionKey: "pkg.visual-refresh.description",
-    buttonTextKey: "pkg.visual-refresh.btn",
-    cardClasses: "border-purple-200/60 bg-surface/95 shadow-sm hover:border-purple-400 focus-visible:ring-purple-300",
-    shadowClass: "shadow-md",
-    ringClass: "ring-purple-400/50",
-    iconWrapperClass: "bg-purple-50 border-purple-100 dark:bg-purple-900/20 dark:border-purple-800/30",
-    iconClass: "text-purple-500 dark:text-purple-400",
-    buttonClass: "bg-transparent border-purple-200 text-purple-700 dark:border-purple-700 dark:text-purple-400 hover:border-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/30",
-    accentText: "text-purple-600 dark:text-purple-400",
-    featureGroups: makeGroups("visual-refresh", [5, 2]),
-    revisionKey: "pkg.visual-refresh.rev",
-    deliveryKey: "pkg.visual-refresh.del",
-    whatsappKey: "pkg.visual-refresh.wa",
-  },
-  {
-    id: "website-rebuild",
-    nameKey: "pkg.website-rebuild.name",
-    priceKey: "pkg.website-rebuild.price",
-    taglineKey: "pkg.website-rebuild.tagline",
-    descriptionKey: "pkg.website-rebuild.description",
-    buttonTextKey: "pkg.website-rebuild.btn",
-    cardClasses: "border-emerald-200/60 bg-surface/95 shadow-sm hover:border-emerald-400 focus-visible:ring-emerald-300",
-    shadowClass: "shadow-md",
-    ringClass: "ring-emerald-400/50",
-    iconWrapperClass: "bg-emerald-50 border-emerald-100 dark:bg-emerald-900/20 dark:border-emerald-800/30",
-    iconClass: "text-emerald-500 dark:text-emerald-400",
-    buttonClass: "bg-transparent border-emerald-200 text-emerald-700 dark:border-emerald-700 dark:text-emerald-400 hover:border-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-900/30",
-    accentText: "text-emerald-600 dark:text-emerald-400",
-    featureGroups: makeGroups("website-rebuild", [5, 2]),
-    revisionKey: "pkg.website-rebuild.rev",
-    deliveryKey: "pkg.website-rebuild.del",
-    whatsappKey: "pkg.website-rebuild.wa",
-  },
-  {
-    id: "system-rebuild",
-    nameKey: "pkg.system-rebuild.name",
-    priceKey: "pkg.system-rebuild.price",
-    taglineKey: "pkg.system-rebuild.tagline",
-    descriptionKey: "pkg.system-rebuild.description",
-    buttonTextKey: "pkg.system-rebuild.btn",
-    cardClasses: "border-orange-200/60 bg-surface/95 shadow-sm hover:border-orange-400 focus-visible:ring-orange-300",
-    shadowClass: "shadow-md",
-    ringClass: "ring-orange-400/50",
-    iconWrapperClass: "bg-gradient-to-br from-orange-50 to-rose-50 border-orange-100 dark:from-orange-900/20 dark:to-rose-900/20 dark:border-orange-800/30",
-    iconClass: "text-orange-500 dark:text-orange-400",
-    nameClass: "text-orange-500 dark:text-orange-400",
-    priceClass: "text-orange-500 dark:text-orange-400",
-    buttonClass: "bg-transparent border-orange-200 text-orange-700 dark:border-orange-700 dark:text-orange-400 hover:border-orange-400 hover:bg-orange-50 dark:hover:bg-orange-900/30",
-    accentText: "text-orange-600 dark:text-orange-400",
-    featureGroups: makeGroups("system-rebuild", [5, 2]),
-    revisionKey: "pkg.system-rebuild.rev",
-    deliveryKey: "pkg.system-rebuild.del",
-    whatsappKey: "pkg.system-rebuild.wa",
-  }
-];
+
 ---
 
 <section class="relative w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col items-center">
@@ -333,14 +238,10 @@ const redesignConfigs: PackageConfig[] = [
 
   <!-- Panel 2: Redesign & Rebuild Website -->
   <div id="panel-redesign" role="tabpanel" aria-labelledby="tab-redesign" class="pricing-tab-panel hidden w-full flex-col items-center">
-    <div id="redesign-packages-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch pricing-grid relative z-10 w-full">
-      {redesignConfigs.map(config => (
-        <PricingCard lang={lang} {...config} />
-      ))}
-    </div>
-
-    <div class="mt-12 text-center text-[13px] text-text-muted max-w-2xl mx-auto space-y-2">
-      <p data-i18n="pricing.redesign.note1">{t(lang, "pricing.redesign.note1")}</p>
+    <div class="w-full max-w-2xl rounded-[2rem] border border-border bg-surface p-8 md:p-12 text-center space-y-6">
+      <h2 class="text-2xl font-bold text-text-primary" data-i18n="pricing.tabs.redesign">{t(lang, "pricing.tabs.redesign")}</h2>
+      <p class="text-text-secondary leading-relaxed" data-i18n="pricing.redesign.note1">{t(lang, "pricing.redesign.note1")}</p>
+      <a href={`https://wa.me/6281919564548?text=${encodeURIComponent(t(lang, "pricing.redesign.wa"))}`} data-i18n-wa="pricing.redesign.wa" target="_blank" rel="noopener noreferrer" class="inline-flex rounded-xl bg-primary text-primary-foreground px-6 py-3 font-semibold" data-i18n="pricing.cta.btn">{t(lang, "pricing.cta.btn")}</a>
     </div>
   </div>
 
@@ -348,9 +249,7 @@ const redesignConfigs: PackageConfig[] = [
     <PricingModal lang={lang} {...config} />
   ))}
 
-  {redesignConfigs.map(config => (
-    <PricingModal lang={lang} {...config} />
-  ))}
+
 
   <script>
     import { animate, stagger, hover, inView } from "motion";

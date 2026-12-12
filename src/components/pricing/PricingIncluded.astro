@@ -1,5 +1,6 @@
 ---
 // src/components/pricing/PricingIncluded.astro
+import { included } from '../../data/pricing';
 import { Globe, Lock, Smartphone, Zap, MessageCircle } from 'lucide-astro';
 import { t, type Locale, type TranslationKey } from '../../i18n';
 
@@ -9,43 +10,19 @@ interface Props {
 
 const { lang = "id" } = Astro.props;
 
-const includedFeatures: { titleKey: TranslationKey; descKey: TranslationKey; icon: any; color: string; bg: string }[] = [
-  {
-    titleKey: "pricing.inc.1.title",
-    descKey: "pricing.inc.1.desc",
-    icon: Globe,
-    color: "text-blue-500",
-    bg: "bg-blue-500/10"
-  },
-  {
-    titleKey: "pricing.inc.2.title",
-    descKey: "pricing.inc.2.desc",
-    icon: Lock,
-    color: "text-emerald-500",
-    bg: "bg-emerald-500/10"
-  },
-  {
-    titleKey: "pricing.inc.3.title",
-    descKey: "pricing.inc.3.desc",
-    icon: Smartphone,
-    color: "text-orange-500",
-    bg: "bg-orange-500/10"
-  },
-  {
-    titleKey: "pricing.inc.4.title",
-    descKey: "pricing.inc.4.desc",
-    icon: Zap,
-    color: "text-yellow-500",
-    bg: "bg-yellow-500/10"
-  },
-  {
-    titleKey: "pricing.inc.5.title",
-    descKey: "pricing.inc.5.desc",
-    icon: MessageCircle,
-    color: "text-green-500",
-    bg: "bg-green-500/10"
-  }
-];
+const icons = [Globe, Lock, Smartphone, Zap, MessageCircle, Globe, MessageCircle];
+const colors = ['blue', 'emerald', 'orange', 'yellow', 'green', 'blue', 'emerald'];
+const palette = {
+  blue: ['text-blue-500', 'bg-blue-500/10'], emerald: ['text-emerald-500', 'bg-emerald-500/10'],
+  orange: ['text-orange-500', 'bg-orange-500/10'], yellow: ['text-yellow-500', 'bg-yellow-500/10'],
+  green: ['text-green-500', 'bg-green-500/10'],
+} as const;
+const includedFeatures = included.map((_, index) => ({
+  titleKey: `pricing.inc.${index + 1}.title` as TranslationKey,
+  descKey: `pricing.inc.${index + 1}.desc` as TranslationKey,
+  icon: icons[index], color: palette[colors[index] as keyof typeof palette][0], bg: palette[colors[index] as keyof typeof palette][1],
+}));
+
 ---
 
 <section class="relative w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-12">

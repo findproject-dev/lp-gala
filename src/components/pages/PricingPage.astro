@@ -5,6 +5,7 @@ import PricingHero from "../pricing/PricingHero.astro";
 import PricingPackages from "../pricing/PricingPackages.astro";
 import PricingComparison from "../pricing/PricingComparison.astro";
 import PricingIncluded from "../pricing/PricingIncluded.astro";
+import PricingAddons from "../pricing/PricingAddons.astro";
 import PricingFAQ from "../pricing/PricingFAQ.astro";
 import PricingCTA from "../pricing/PricingCTA.astro";
 import Footer from "../Footer.astro";
@@ -35,6 +36,7 @@ const { lang = "id" } = Astro.props;
         <PricingPackages lang={lang} />
         <PricingComparison lang={lang} />
         <PricingIncluded lang={lang} />
+        <PricingAddons lang={lang} />
         <PricingFAQ lang={lang} />
         <PricingCTA lang={lang} />
       </main>

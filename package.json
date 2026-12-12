@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "test:pricing": "node scripts/check-pricing.mjs",
+    "typecheck:pricing": "tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution bundler --skipLibCheck src/data/pricing.ts src/i18n/id.ts src/i18n/en.ts src/i18n/index.ts src/i18n/client.ts",
     "preview": "astro preview",
     "astro": "astro"
   },

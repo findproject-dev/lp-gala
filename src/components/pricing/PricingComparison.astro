@@ -1,5 +1,6 @@
 ---
 // src/components/pricing/PricingComparison.astro
+import { packages } from '../../data/pricing';
 import { Minus } from 'lucide-astro';
 import { t, type Locale, type TranslationKey } from '../../i18n';
 
@@ -9,128 +10,21 @@ interface Props {
 
 const { lang = "id" } = Astro.props;
 
-const plans = [
-  { id: 'spark-lite', name: 'Spark Lite', highlight: false },
-  { id: 'spark', name: 'Spark', highlight: false },
-  { id: 'starter', name: 'Starter', highlight: true },
-  { id: 'growth', name: 'Growth', highlight: false },
-  { id: 'scale', name: 'Scale', highlight: false },
-  { id: 'enterprise', name: 'Enterprise', highlight: false },
-  { id: 'custom', name: 'Custom', highlight: false }
-] as const;
+const plans = packages.map(plan => ({ id: plan.id, name: plan.name, highlight: plan.id === 'starter' }));
+const fields = ['price', 'suitable', 'pages', 'sections', 'design', 'features', 'seo', 'revision', 'delivery'] as const;
+const comparisonData = fields.map(field => ({
+  rowKey: `pricing.comp.row.${field}` as TranslationKey,
+  values: Object.fromEntries(packages.map(plan => {
+    let key: TranslationKey;
+    if (field === 'price') key = `pkg.${plan.id}.price`;
+    else if (field === 'revision') key = `pkg.${plan.id}.rev`;
+    else if (field === 'delivery') key = `pkg.${plan.id}.del`;
+    else if (field === 'seo') key = plan.id === 'custom' ? 'pricing.comp.seo.custom' : 'pricing.comp.seo.basic';
+    else key = `pricing.comp.${field}.${plan.id}`;
+    return [plan.id, key];
+  })) as Record<typeof packages[number]['id'], TranslationKey | '-'>,
+}));
 
-type PlanId = (typeof plans)[number]['id'];
-
-const comparisonData: { rowKey: TranslationKey; values: Record<PlanId, TranslationKey | '-'> }[] = [
-  {
-    rowKey: 'pricing.comp.row.price',
-    values: {
-      'spark-lite': 'pkg.spark-lite.price',
-      spark: 'pkg.spark.price',
-      starter: 'pkg.starter.price',
-      growth: 'pkg.growth.price',
-      scale: 'pkg.scale.price',
-      enterprise: 'pkg.enterprise.price',
-      custom: 'pkg.custom.price'
-    }
-  },
-  {
-    rowKey: 'pricing.comp.row.suitable',
-    values: {
-      'spark-lite': 'pricing.comp.suitable.spark-lite',
-      spark: 'pricing.comp.suitable.spark',
-      starter: 'pricing.comp.suitable.starter',
-      growth: 'pricing.comp.suitable.growth',
-      scale: 'pricing.comp.suitable.scale',
-      enterprise: 'pricing.comp.suitable.enterprise',
-      custom: 'pricing.comp.suitable.custom'
-    }
-  },
-  {
-    rowKey: 'pricing.comp.row.pages',
-    values: {
-      'spark-lite': 'pricing.comp.pages.spark-lite',
-      spark: 'pricing.comp.pages.spark',
-      starter: 'pricing.comp.pages.starter',
-      growth: 'pricing.comp.pages.growth',
-      scale: 'pricing.comp.pages.scale',
-      enterprise: 'pricing.comp.pages.enterprise',
-      custom: 'pricing.comp.pages.custom'
-    }
-  },
-  {
-    rowKey: 'pricing.comp.row.sections',
-    values: {
-      'spark-lite': 'pricing.comp.sections.spark-lite',
-      spark: 'pricing.comp.sections.spark',
-      starter: 'pricing.comp.sections.starter',
-      growth: '-',
-      scale: '-',
-      enterprise: '-',
-      custom: '-'
-    }
-  },
-  {
-    rowKey: 'pricing.comp.row.design',
-    values: {
-      'spark-lite': 'pricing.comp.design.spark-lite',
-      spark: 'pricing.comp.design.spark',
-      starter: 'pricing.comp.design.starter',
-      growth: 'pricing.comp.design.growth',
-      scale: 'pricing.comp.design.scale',
-      enterprise: 'pricing.comp.design.enterprise',
-      custom: 'pricing.comp.design.custom'
-    }
-  },
-  {
-    rowKey: 'pricing.comp.row.features',
-    values: {
-      'spark-lite': 'pricing.comp.features.spark-lite',
-      spark: 'pricing.comp.features.spark',
-      starter: 'pricing.comp.features.starter',
-      growth: 'pricing.comp.features.growth',
-      scale: 'pricing.comp.features.scale',
-      enterprise: 'pricing.comp.features.enterprise',
-      custom: 'pricing.comp.features.custom'
-    }
-  },
-  {
-    rowKey: 'pricing.comp.row.seo',
-    values: {
-      'spark-lite': 'pricing.comp.seo.basic',
-      spark: 'pricing.comp.seo.basic',
-      starter: 'pricing.comp.seo.basic',
-      growth: 'pricing.comp.seo.basic',
-      scale: 'pricing.comp.seo.basic',
-      enterprise: 'pricing.comp.seo.basic',
-      custom: 'pricing.comp.seo.custom'
-    }
-  },
-  {
-    rowKey: 'pricing.comp.row.revision',
-    values: {
-      'spark-lite': 'pkg.spark-lite.rev',
-      spark: 'pkg.spark.rev',
-      starter: 'pkg.starter.rev',
-      growth: 'pkg.growth.rev',
-      scale: 'pkg.scale.rev',
-      enterprise: 'pkg.enterprise.rev',
-      custom: 'pkg.custom.rev'
-    }
-  },
-  {
-    rowKey: 'pricing.comp.row.delivery',
-    values: {
-      'spark-lite': 'pkg.spark-lite.del',
-      spark: 'pkg.spark.del',
-      starter: 'pkg.starter.del',
-      growth: 'pkg.growth.del',
-      scale: 'pkg.scale.del',
-      enterprise: 'pricing.comp.del.enterprise',
-      custom: 'pricing.comp.del.custom'
-    }
-  }
-];
 ---
 
 <section id="pricing-comparison" class="relative w-full px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto pt-12 md:pt-20">

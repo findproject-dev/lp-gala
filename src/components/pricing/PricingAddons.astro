@@ -1,0 +1,22 @@
+---
+import { addons } from '../../data/pricing';
+import { t, type Locale, type TranslationKey } from '../../i18n';
+interface Props { lang?: Locale }
+const { lang = 'id' } = Astro.props;
+---
+<section id="pricing-addons" class="relative w-full px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+  <div class="text-center mb-10">
+    <h2 class="text-3xl md:text-4xl font-bold text-text-primary" data-i18n="pricing.addons.title">{t(lang, 'pricing.addons.title')}</h2>
+    <p class="mt-4 text-text-secondary" data-i18n="pricing.addons.subtitle">{t(lang, 'pricing.addons.subtitle')}</p>
+  </div>
+  <dl class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {addons.map((_, index) => {
+      const nameKey = `pricing.addon.${index}.name` as TranslationKey;
+      const priceKey = `pricing.addon.${index}.price` as TranslationKey;
+      return <div class="rounded-2xl bg-surface border border-border p-5 flex flex-col gap-2">
+        <dt class="font-semibold text-text-primary" data-i18n={nameKey}>{t(lang, nameKey)}</dt>
+        <dd class="text-text-secondary" data-i18n={priceKey}>{t(lang, priceKey)}</dd>
+      </div>;
+    })}
+  </dl>
+</section>

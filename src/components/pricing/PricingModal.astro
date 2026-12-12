@@ -102,6 +102,7 @@ const Icon = icons[id as keyof typeof icons] || Zap;
           </div>
           {taglineKey && <p class={`text-xs sm:text-sm font-semibold mt-1 ${accentText}`} data-i18n={taglineKey}>{t(lang, taglineKey)}</p>}
           <div class={`text-2xl sm:text-3xl font-extrabold tracking-tight mt-2 ${priceClass}`} data-i18n={priceKey}>{t(lang, priceKey)}</div>
+          <p class="text-xs text-text-muted mt-2" data-i18n="pricing.billing.label">{t(lang, 'pricing.billing.label')}</p>
           <p class="text-xs sm:text-sm text-text-secondary leading-relaxed mt-2" data-i18n={descriptionKey}>{t(lang, descriptionKey)}</p>
         </div>
       </div>

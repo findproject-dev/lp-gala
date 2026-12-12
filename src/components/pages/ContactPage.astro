@@ -4,6 +4,7 @@ import Header from "../Header.astro";
 import Footer from "../Footer.astro";
 import { MessageSquare, ArrowRight, ChevronDown, Zap, Handshake, Sparkles } from "lucide-astro";
 import { t, getLocalizedPath, type Locale } from "../../i18n";
+import { packages } from '../../data/pricing';
 
 interface Props {
   lang?: Locale;
@@ -65,10 +66,9 @@ const waCtaUrl = `https://wa.me/6281919564548?text=${encodeURIComponent(t(lang, 
                     <label class="text-sm font-semibold text-text-secondary ml-1"><span data-i18n="contact.form.typeLabel">{t(lang, "contact.form.typeLabel")}</span> <span class="text-red-500">*</span></label>
                     <select id="wa-type" class="form-input w-full bg-background border-2 border-glass-10 rounded-2xl px-5 py-3.5 focus:outline-none focus:border-accent/40 focus:ring-4 focus:ring-accent/10 transition-all text-text-primary cursor-pointer">
                       <option value="" disabled selected data-i18n="contact.form.typeDefault">{t(lang, "contact.form.typeDefault")}</option>
-                      <option value="Lead Generation Website" data-i18n="contact.form.typeOpt1">{t(lang, "contact.form.typeOpt1")}</option>
-                      <option value="Booking Website" data-i18n="contact.form.typeOpt2">{t(lang, "contact.form.typeOpt2")}</option>
-                      <option value="Sales Website" data-i18n="contact.form.typeOpt3">{t(lang, "contact.form.typeOpt3")}</option>
-                      <option value="Business Website" data-i18n="contact.form.typeOpt4">{t(lang, "contact.form.typeOpt4")}</option>
+                      {packages.map(plan => (
+                        <option value={plan.id} data-i18n={`pkg.${plan.id}.option`}>{t(lang, `pkg.${plan.id}.option`)}</option>
+                      ))}
                       <option value="Other / Not Sure Yet" data-i18n="contact.form.typeOpt5">{t(lang, "contact.form.typeOpt5")}</option>
                     </select>
                     <span class="error-msg absolute -bottom-5 left-2 text-xs font-medium text-red-500 opacity-0 transition-opacity" data-i18n="contact.form.typeError">{t(lang, "contact.form.typeError")}</span>
@@ -77,10 +77,10 @@ const waCtaUrl = `https://wa.me/6281919564548?text=${encodeURIComponent(t(lang, 
                     <label class="text-sm font-semibold text-text-secondary ml-1"><span data-i18n="contact.form.budgetLabel">{t(lang, "contact.form.budgetLabel")}</span> <span class="text-red-500">*</span></label>
                     <select id="wa-budget" class="form-input w-full bg-background border-2 border-glass-10 rounded-2xl px-5 py-3.5 focus:outline-none focus:border-accent/40 focus:ring-4 focus:ring-accent/10 transition-all text-text-primary cursor-pointer">
                       <option value="" disabled selected data-i18n="contact.form.budgetDefault">{t(lang, "contact.form.budgetDefault")}</option>
-                      <option value="< Rp2 Juta" data-i18n="contact.form.budgetOpt1">{t(lang, "contact.form.budgetOpt1")}</option>
-                      <option value="Rp2–5 Juta" data-i18n="contact.form.budgetOpt2">{t(lang, "contact.form.budgetOpt2")}</option>
-                      <option value="Rp5–10 Juta" data-i18n="contact.form.budgetOpt3">{t(lang, "contact.form.budgetOpt3")}</option>
-                      <option value="> Rp10 Juta" data-i18n="contact.form.budgetOpt4">{t(lang, "contact.form.budgetOpt4")}</option>
+                      <option value="budget-1" data-i18n="contact.form.budgetOpt1">{t(lang, "contact.form.budgetOpt1")}</option>
+                      <option value="budget-2" data-i18n="contact.form.budgetOpt2">{t(lang, "contact.form.budgetOpt2")}</option>
+                      <option value="budget-3" data-i18n="contact.form.budgetOpt3">{t(lang, "contact.form.budgetOpt3")}</option>
+                      <option value="budget-4" data-i18n="contact.form.budgetOpt4">{t(lang, "contact.form.budgetOpt4")}</option>
                     </select>
                     <span class="error-msg absolute -bottom-5 left-2 text-xs font-medium text-red-500 opacity-0 transition-opacity" data-i18n="contact.form.budgetError">{t(lang, "contact.form.budgetError")}</span>
                   </div>
